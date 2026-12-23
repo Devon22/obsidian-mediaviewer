@@ -361,6 +361,13 @@
     top: calc(var(--safe-area-inset-top) + 15px);
 }
 
+/* Windows / Linux 隱藏式外框：避開右上角的視窗按鈕 */
+body.is-hidden-frameless:not(.mod-macos):not(.is-fullscreen) .mv-media-viewer-modal button.mv-gallery-close-button,
+body.is-hidden-frameless:not(.mod-macos):not(.is-fullscreen) .mv-media-viewer-modal button.mv-media-close-button {
+    top: calc(var(--header-height, 40px) + 10px);
+    -webkit-app-region: no-drag;
+}
+
 .mv-image-info-panel {
     position: fixed;
     top: 15px;
@@ -1037,4 +1044,3 @@
     min-width: 180px;
     max-width: 350px;
 }
-

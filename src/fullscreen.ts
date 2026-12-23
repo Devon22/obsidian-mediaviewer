@@ -1110,7 +1110,6 @@ export class FullScreenModal extends Modal {
             let content = await this.app.vault.read(activeFile);
 
             const frontMatterInfo = getFrontMatterInfo(content);
-            const frontmatter = frontMatterInfo.frontmatter;
             let mainContent = content.substring(frontMatterInfo.contentStart);
 
             // 只在主要內容中移除媒體連結
@@ -1119,7 +1118,7 @@ export class FullScreenModal extends Modal {
             });
 
             // 重新組合文件內容
-            const newContent = `---\n${frontmatter}---\n${mainContent}`;
+            const newContent = content.substring(0, frontMatterInfo.contentStart) + mainContent;
 
             // 更新文件內容
             await this.app.vault.modify(activeFile, newContent);
